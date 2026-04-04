@@ -330,17 +330,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 #hpe-head-name{font-size:14px;font-weight:700;color:#fff;font-family:'Inter',sans-serif}
 #hpe-head-status{font-size:11px;color:rgba(255,255,255,0.75);display:flex;align-items:center;gap:4px;font-family:'Inter',sans-serif}
 .hpe-dot{width:6px;height:6px;background:#4ade80;border-radius:50%}
-#hpe-head-btns{display:flex;gap:4px;margin-left:auto}
-#hpe-head-btns button{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.7);font-size:16px;padding:4px 6px;border-radius:6px}
-#hpe-head-btns button:hover{color:#fff;background:rgba(255,255,255,0.1)}
-#hpe-key-bar{background:#1a1f2e;padding:10px 14px;display:none;flex-direction:column;gap:6px;flex-shrink:0;border-bottom:1px solid rgba(255,255,255,0.07)}
-#hpe-key-bar input{background:#0f1117;border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:8px 12px;color:#e8eaf0;font-size:12px;outline:none;font-family:monospace;width:100%;box-sizing:border-box}
-#hpe-key-bar input:focus{border-color:#2563eb}
-#hpe-key-bar-btns{display:flex;gap:6px}
-#hpe-key-bar-btns button{flex:1;padding:7px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none}
-#hpe-key-save{background:#2563eb;color:#fff}
-#hpe-key-cancel{background:rgba(255,255,255,0.08);color:#e8eaf0}
-#hpe-key-err{color:#ef4444;font-size:11px;display:none;font-family:'Inter',sans-serif}
+#hpe-close{background:none;border:none;cursor:pointer;color:rgba(255,255,255,0.7);font-size:18px;padding:4px;margin-left:auto}
+#hpe-close:hover{color:#fff}
 #hpe-msgs{flex:1;overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px;scrollbar-width:thin}
 .hpe-msg{max-width:85%;padding:9px 12px;border-radius:14px;font-size:13.5px;line-height:1.55;word-break:break-word;font-family:'Inter',sans-serif}
 .hpe-bot{background:#181b24;border:1px solid rgba(255,255,255,0.08);align-self:flex-start;color:#e8eaf0;border-radius:4px 14px 14px 14px}
@@ -365,9 +356,8 @@ document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click'
 </style>
 <script>
 (function(){
-var AK=localStorage.getItem('hpe_key')||'';
-var SYS='Eres Alex, asistente virtual de HackPCEasy (hackpceasy.com). Amable, directo, experto en tecnologia. Responde SIEMPRE en espanol. Maximo 3-4 frases.\n\nHACKPCEASY:\n- Reparacion remota Windows, agentes IA y marketing digital\n- Primera consulta GRATIS y sin compromiso\n- Respuesta en menos de 24h\n- Solo cobran si resuelven el problema\n- Contacto: hackpceasy.com/#contacto\n\nPRECIOS REPARACION WINDOWS:\n- Diagnostico: GRATIS\n- Problema simple (virus, lentitud): 25 euros\n- Problema medio (BSOD, arranque, drivers): 35 euros\n- Problema complejo: 50 euros\n- Compatible: Windows 8, 10 y 11\n\nAGENTES IA: chatbot web, WhatsApp, gestor emails, automatizacion, agente tienda. Precio personalizado.\nMARKETING: Meta Ads, Google Ads, SEO, creatividades. Precio segun objetivos.\nYOUTUBE: @HackPCEasy - tutoriales gratuitos Windows.\nREGLAS: Siempre ofrece consulta gratuita. No inventes precios. Redirige a hackpceasy.com/#contacto si no sabes algo.';
-var open=false,loading=false,hist=[],keyBarOpen=false;
+var SYS='Eres Alex, asistente virtual de HackPCEasy (hackpceasy.com). Amable, directo, experto en tecnologia. Responde SIEMPRE en espanol. Maximo 3-4 frases.\n\nHACKPCEASY:\n- Reparacion remota Windows, agentes IA y marketing digital\n- Primera consulta GRATIS y sin compromiso\n- Respuesta en menos de 24h\n- Solo cobran si resuelven el problema\n- Contacto: hackpceasy.com/#contacto\n\nPRECIOS REPARACION WINDOWS:\n- Diagnostico: GRATIS\n- Problema simple (virus, lentitud): 25 euros\n- Problema medio (BSOD, arranque, drivers): 35 euros\n- Problema complejo: 50 euros\n- Compatible: Windows 8, 10 y 11\n\nAGENTES IA: chatbot web, WhatsApp, gestor emails, automatizacion, agente tienda. Precio personalizado.\nMARKETING: Meta Ads, Google Ads, SEO. Precio segun objetivos.\nYOUTUBE: @HackPCEasy tutoriales gratuitos.\nREGLAS: Siempre ofrece consulta gratuita. No inventes precios. Redirige a hackpceasy.com/#contacto si no sabes algo.';
+var open=false,loading=false,hist=[];
 
 function ci(){return'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>';}
 function xi(){return'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';}
@@ -376,67 +366,13 @@ function si(){return'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-w
 function build(){
   var btn=document.createElement('button');btn.id='hpe-btn';btn.innerHTML=ci();btn.onclick=tog;
   var box=document.createElement('div');box.id='hpe-box';
-  box.innerHTML=
-    '<div id="hpe-head">'+
-      '<div id="hpe-avatar">🤖</div>'+
-      '<div><div id="hpe-head-name">Alex · HackPCEasy</div>'+
-      '<div id="hpe-head-status"><div class="hpe-dot"></div>Disponible ahora</div></div>'+
-      '<div id="hpe-head-btns">'+
-        '<button onclick="window._hpeKey()" title="Configurar clave API">🔑</button>'+
-        '<button onclick="window._hT()" title="Cerrar">✕</button>'+
-      '</div>'+
-    '</div>'+
-    '<div id="hpe-key-bar">'+
-      '<input id="hpe-key-in" placeholder="Pega tu clave sk-ant-api03-..." type="password"/>'+
-      '<div id="hpe-key-err">La clave debe empezar por sk-ant-</div>'+
-      '<div id="hpe-key-bar-btns">'+
-        '<button id="hpe-key-save" onclick="window._hpeSaveKey()">✅ Guardar clave</button>'+
-        '<button id="hpe-key-cancel" onclick="window._hpeKey()">Cancelar</button>'+
-      '</div>'+
-    '</div>'+
-    '<div id="hpe-msgs"></div>'+
-    '<div class="hpe-chips" id="hpe-chips"></div>'+
-    '<div id="hpe-form">'+
-      '<input id="hpe-in" placeholder="Escribeme aqui..." autocomplete="off"/>'+
-      '<button id="hpe-send">'+si()+'</button>'+
-    '</div>'+
-    '<div id="hpe-brand">Powered by IA · hackpceasy.com</div>';
+  box.innerHTML='<div id="hpe-head"><div id="hpe-avatar">🤖</div><div><div id="hpe-head-name">Alex · HackPCEasy</div><div id="hpe-head-status"><div class="hpe-dot"></div>Disponible ahora</div></div><button id="hpe-close" onclick="window._hT()">✕</button></div><div id="hpe-msgs"></div><div class="hpe-chips" id="hpe-chips"></div><div id="hpe-form"><input id="hpe-in" placeholder="Escribeme aqui..." autocomplete="off"/><button id="hpe-send">'+si()+'</button></div><div id="hpe-brand">Powered by IA · hackpceasy.com</div>';
   document.body.append(btn,box);
   document.getElementById('hpe-in').addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();ds();}});
   document.getElementById('hpe-send').onclick=ds;
-  if(!AK){
-    ab('Hola! Soy Alex 👋 Para activarme pulsa el icono 🔑 en la cabecera y pega tu clave de Anthropic.');
-    setTimeout(function(){window._hpeKey();},600);
-  } else {
-    ab('Hola! Soy Alex, tu asistente de HackPCEasy 👋\nEn que puedo ayudarte hoy?');
-    sc(['🖥 Reparar mi PC','🤖 Agente IA','📣 Marketing digital','💰 Cuanto cuesta?']);
-  }
+  ab('Hola! Soy Alex, tu asistente de HackPCEasy 👋\nEn que puedo ayudarte hoy?');
+  sc(['🖥 Reparar mi PC','🤖 Agente IA','📣 Marketing digital','💰 Cuanto cuesta?']);
 }
-
-window._hpeKey=function(){
-  keyBarOpen=!keyBarOpen;
-  var bar=document.getElementById('hpe-key-bar');
-  bar.style.display=keyBarOpen?'flex':'none';
-  if(keyBarOpen){
-    var inp=document.getElementById('hpe-key-in');
-    inp.value=AK||'';
-    setTimeout(function(){inp.focus();},100);
-  }
-};
-
-window._hpeSaveKey=function(){
-  var v=document.getElementById('hpe-key-in').value.trim();
-  var err=document.getElementById('hpe-key-err');
-  if(!v.startsWith('sk-ant-')){err.style.display='block';return;}
-  err.style.display='none';
-  localStorage.setItem('hpe_key',v);
-  AK=v;
-  window._hpeKey();
-  document.getElementById('hpe-msgs').innerHTML='';
-  hist=[];
-  ab('Perfecto! Clave guardada. En que puedo ayudarte? 😊');
-  sc(['🖥 Reparar mi PC','🤖 Agente IA','📣 Marketing','💰 Precios']);
-};
 
 function tog(){
   open=!open;
@@ -456,22 +392,17 @@ function ds(){var v=document.getElementById('hpe-in');if(v&&v.value.trim()){var 
 
 async function sm(text){
   if(!text||loading)return;
-  if(!AK){
-    ab('Primero necesito mi clave API. Pulsa el icono 🔑 en la cabecera para configurarla.');
-    if(!open){tog();}
-    setTimeout(function(){window._hpeKey();},400);
-    return;
-  }
   loading=true;document.getElementById('hpe-send').disabled=true;
   sc([]);au(text);hist.push({role:'user',content:text});st();
   try{
-    var res=await fetch('https://api.anthropic.com/v1/messages',{
+    var res=await fetch('/.netlify/functions/chat',{
       method:'POST',
-      headers:{'Content-Type':'application/json','x-api-key':AK},
+      headers:{'Content-Type':'application/json'},
       body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:SYS,messages:hist})
     });
+    if(!res.ok) throw new Error('HTTP '+res.status);
     var data=await res.json();
-    if(data.error)throw new Error(data.error.message);
+    if(data.error) throw new Error(data.error.message);
     var reply=(data.content||[]).filter(function(b){return b.type==='text';}).map(function(b){return b.text;}).join('')||'...';
     rt();ab(reply);hist.push({role:'assistant',content:reply});
     var low=text.toLowerCase();
@@ -480,7 +411,7 @@ async function sm(text){
     else if(low.includes('pc')||low.includes('windows')||low.includes('reparar'))sc(['🆓 Diagnostico gratis','💰 Ver precios','📞 Contactar']);
     else if(low.includes('marketing')||low.includes('ads')||low.includes('seo'))sc(['💬 Consulta gratuita','📊 Resultados']);
     else sc(['💬 Consulta gratuita','📧 Contactar','🔍 Ver servicios']);
-  }catch(e){rt();ab('Error: '+e.message+'. Verifica tu clave API pulsando el icono 🔑');}
+  }catch(e){rt();ab('Lo siento, ha habido un error tecnico. Por favor contacta en hackpceasy.com/#contacto o intenta de nuevo.');}
   loading=false;document.getElementById('hpe-send').disabled=false;
   var i=document.getElementById('hpe-in');if(i)i.focus();
 }
