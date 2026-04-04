@@ -395,7 +395,7 @@ async function sm(text){
   loading=true;document.getElementById('hpe-send').disabled=true;
   sc([]);au(text);hist.push({role:'user',content:text});st();
   try{
-    var res=await fetch('/.netlify/functions/chat',{
+    var res=await fetch('https://fancy-salad-a5ea.hackpceasy.workers.dev',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
       body:JSON.stringify({model:'claude-sonnet-4-20250514',max_tokens:400,system:SYS,messages:hist})
